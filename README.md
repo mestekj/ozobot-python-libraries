@@ -71,12 +71,25 @@ Test dependencies are declared in the workspace root project.
 ### Installation from sources
 To install all the workspace packages and its dependencies to the uv venv, run
 ```
-  $ uv venv
+  $ uv venv --python 3.14
   $ uv sync --all-packages --inexact
   $ # activate the venv as usual
 ```
 
 Omit `--inexact` to remove extra packages. Workspace packages are installed as editable.
+
+Python 3.14 is recommended for the locked dependencies. On Windows, Python 3.15 does not have a
+compatible wheel for the locked `cffi` version, so installation falls back to building it from source.
+
+`uv venv` recreates an existing `.venv`, removing its installed packages. To preserve it and create
+a separate Python 3.14 environment on Windows PowerShell, run:
+```powershell
+  $env:UV_PROJECT_ENVIRONMENT = ".venv-314"
+  uv sync --all-packages --inexact --python 3.14
+  .\.venv-314\Scripts\Activate.ps1
+```
+The environment variable applies to the current PowerShell session; set it again in new sessions
+when using uv with this environment.
 
 ### Documentation
 The documentation sources can be found in `/docs` directory. It can be built by

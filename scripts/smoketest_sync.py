@@ -5,18 +5,19 @@ from ozobot.ari import SyncAriHandle
 from ozobot.evo import SyncEvoHandle
 from ozobot.linefollower import Color, Direction, LEDMask, NamedColor
 
-name = "Ari_1"
+# name = "Ari_1"
 # name = "Evo_1"
+name = "*"
 handle = SyncAriHandle(name=name) if name.startswith("Ari") else SyncEvoHandle(name=name)
 
 
 def main():
     with handle as r:
-        # motion(r)
+        motion(r)
         # line(r)
         # led(r)
         # sound(r)
-        io(r)
+        # io(r)
         # sensors(r)
 
 

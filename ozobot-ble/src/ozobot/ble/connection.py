@@ -141,7 +141,7 @@ class Characteristic:
 
     @contextlib.asynccontextmanager
     async def open_session(self) -> typing.AsyncIterator[Session]:
-        with logger.contextualize(session=str(uuid4())):
+        with contextlib.nullcontext():
             logger.debug(
                 "Opening session",
                 characteristic=self._characteristic_handle.uuid,
